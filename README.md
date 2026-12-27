@@ -52,3 +52,9 @@ The supplied app source is retained locally for analysis and is excluded from th
 5. Save picture downloads sketch.png with a valid PNG signature and 2048×1536 dimensions.
 
 Use `npm run test:smoke -- --project=tablet-portrait` for one device layout or `-- --list` to inspect coverage. `npm test` includes both smoke and broader release-candidate cases. These are repeatable checks against the live site in isolated browser contexts. They do not establish stylus pressure, palm rejection or physical-device coverage.
+
+## Automatic smoke checks
+
+[Sketch Lab smoke](https://github.com/cherylrowell-stack/sketch-lab-qa/actions/workflows/smoke.yml) runs on pushes to main and pull requests targeting main. It can also be started with Run workflow in Actions. Ubuntu installs Node 24, locked npm dependencies and Chrome, then runs npm run test:smoke on tablet portrait, tablet landscape and desktop with one worker and zero retries. CI rejects accidentally committed test.only calls.
+
+HTML and JSON results plus failure screenshots/traces are retained as the sketch-lab-smoke-report artifact for 14 days, including test failures. The workflow uses read-only repository access and no deployment credentials. It tests the live Netlify app; it does not deploy or preview PR application changes. The full RC suite and manual tablet gates are outside the automatic smoke job. Physical Samsung/iPad and stylus behaviour still require manual validation.

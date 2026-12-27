@@ -1,0 +1,15 @@
+{
+  "name": "sketch-lab-qa",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:functional": "playwright test --grep @functional",
+    "test:tablet": "playwright test --project=tablet-portrait --project=tablet-landscape",
+    "test:desktop": "playwright test --project=desktop",
+    "test:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
